@@ -1,0 +1,154 @@
+{
+  "primary_metric": "mae",
+  "target_transform_selected_by_cv": "raw_rate_baseline",
+  "selected_model_by_cv_mae": "ridge_basic",
+  "split": {
+    "final_holdout_train_end": "2025-08-31",
+    "final_holdout_start": "2025-09-01",
+    "final_holdout_end": "2025-10-31",
+    "final_holdout_rows": 9523,
+    "cv_folds": 3
+  },
+  "lightgbm_search": {
+    "candidate_configs": 8,
+    "fold_fits": 24,
+    "best_by_target_transform": {
+      "log": {
+        "trial": "trial_02",
+        "params": {
+          "learning_rate": 0.06,
+          "min_child_samples": 20,
+          "num_leaves": 15,
+          "reg_lambda": 1.0
+        },
+        "median_best_iteration": 31,
+        "cv": {
+          "cv_mae_mean": 401.3648925073382,
+          "cv_mae_std": 89.68939812013929,
+          "cv_rmse_mean": 781.7080792170946,
+          "cv_rmse_std": 102.52107884348646,
+          "cv_mape_pct_mean": 19.24886587516544,
+          "cv_mape_pct_std": 5.793743668418116
+        },
+        "final_holdout": {
+          "mae": 430.6659449681967,
+          "rmse": 832.8738571424575,
+          "mape_pct": 21.565256137388616
+        }
+      },
+      "raw": {
+        "trial": "trial_05",
+        "params": {
+          "learning_rate": 0.03,
+          "min_child_samples": 20,
+          "num_leaves": 15,
+          "reg_lambda": 1.0
+        },
+        "median_best_iteration": 122,
+        "cv": {
+          "cv_mae_mean": 365.29942082685307,
+          "cv_mae_std": 141.3299112981338,
+          "cv_rmse_mean": 761.6053467026844,
+          "cv_rmse_std": 158.6831646830628,
+          "cv_mape_pct_mean": 26.749967615689467,
+          "cv_mape_pct_std": 13.147766622792448
+        },
+        "final_holdout": {
+          "mae": 427.9228679608874,
+          "rmse": 855.3603520016401,
+          "mape_pct": 32.04901353424482
+        }
+      }
+    },
+    "best_lightgbm_by_cv_mae": "raw"
+  },
+  "baselines": {
+    "lane_median": {
+      "cv": {
+        "mae": {
+          "mean": 262.5288086067249,
+          "std": 63.67314452265043
+        },
+        "rmse": {
+          "mean": 723.4905043286499,
+          "std": 60.152010451639676
+        },
+        "mape_pct": {
+          "mean": 11.880356863697253,
+          "std": 3.6713945442037343
+        }
+      },
+      "final_holdout": {
+        "mae": 200.05501890160664,
+        "rmse": 662.9577963680705,
+        "mape_pct": 8.626411503811374
+      }
+    },
+    "rate_per_mile": {
+      "cv": {
+        "mae": {
+          "mean": 239.55327697338672,
+          "std": 11.54452242200489
+        },
+        "rmse": {
+          "mean": 643.2558944449412,
+          "std": 57.49142965639452
+        },
+        "mape_pct": {
+          "mean": 11.601331664052834,
+          "std": 0.3857798761069188
+        }
+      },
+      "final_holdout": {
+        "mae": 256.8489390876415,
+        "rmse": 684.1331365327234,
+        "mape_pct": 11.629823946145443
+      }
+    },
+    "ridge_basic": {
+      "cv": {
+        "mae": {
+          "mean": 171.9252154596367,
+          "std": 14.07869162353741
+        },
+        "rmse": {
+          "mean": 613.9722330849578,
+          "std": 48.08854183564745
+        },
+        "mape_pct": {
+          "mean": 10.872945459518371,
+          "std": 2.004685162770813
+        }
+      },
+      "final_holdout": {
+        "mae": 142.15073095421803,
+        "rmse": 637.8645997111942,
+        "mape_pct": 8.083437180196192
+      }
+    }
+  },
+  "selected_model_holdout_metrics": {
+    "mae": 142.15073095421803,
+    "rmse": 637.8645997111942,
+    "mape_pct": 8.083437180196192
+  },
+  "feature_count": 32,
+  "weakest_holdout_segments": {
+    "month": {
+      "segment": "2025-09",
+      "rows": 4670,
+      "mae": 144.57560429320915
+    },
+    "distance_bucket": {
+      "segment": "2500+",
+      "rows": 560,
+      "mae": 276.86533950140074
+    },
+    "lane_volume": {
+      "segment": "6-20",
+      "rows": 7103,
+      "mae": 145.0367632022073
+    }
+  },
+  "residual_rows": 12
+}

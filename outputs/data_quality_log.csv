@@ -1,0 +1,90 @@
+issue,how_detected,count,fix
+validation:load_id_duplicates,Counted repeated load_id values.,0,Validation rows are never removed; pipeline stops if IDs are duplicated.
+validation:full_row_duplicates,Exact duplicate rows detected with DataFrame.duplicated().,0,Validation rows are never removed.
+training:full_row_duplicates,Exact duplicate rows detected with DataFrame.duplicated().,0,Removed later exact duplicates; retained the first row.
+training:load_id_duplicates,Repeated load_id values counted after exact-row deduplication.,0,Conflicting rows for one ID cannot be safely resolved; pipeline stops if any remain.
+training:category_normalization:pickup,"Compared categories before and after trimming whitespace, case-folding, and verified aliases.",48000,Applied deterministic normalization; no aliases are configured unless verified.
+training:category_normalization:delivery,"Compared categories before and after trimming whitespace, case-folding, and verified aliases.",48000,Applied deterministic normalization; no aliases are configured unless verified.
+training:category_normalization:equipment,"Compared categories before and after trimming whitespace, case-folding, and verified aliases.",48000,Applied deterministic normalization; no aliases are configured unless verified.
+validation:category_normalization:pickup,"Compared categories before and after trimming whitespace, case-folding, and verified aliases.",12000,Applied deterministic normalization; no aliases are configured unless verified.
+validation:category_normalization:delivery,"Compared categories before and after trimming whitespace, case-folding, and verified aliases.",12000,Applied deterministic normalization; no aliases are configured unless verified.
+validation:category_normalization:equipment,"Compared categories before and after trimming whitespace, case-folding, and verified aliases.",12000,Applied deterministic normalization; no aliases are configured unless verified.
+training:invalid_dates,Parsed date values with pandas.to_datetime(errors='coerce').,0,Invalid dates cannot be imputed safely for time-aware validation; pipeline stops if any exist.
+training:missing_dates,Counted null values in the parsed date column.,0,Missing dates cannot be imputed safely for time-aware validation; pipeline stops if any exist.
+validation:invalid_dates,Parsed date values with pandas.to_datetime(errors='coerce').,0,Invalid dates cannot be imputed safely for time-aware validation; pipeline stops if any exist.
+validation:missing_dates,Counted null values in the parsed date column.,0,Missing dates cannot be imputed safely for time-aware validation; pipeline stops if any exist.
+training:invalid_numeric:pickup_lat,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:pickup_lat,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:pickup_lon,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:pickup_lon,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:delivery_lat,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:delivery_lat,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:delivery_lon,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:delivery_lon,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:distance,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:distance,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:weight,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:weight,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:market_index,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:market_index,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_numeric:quote_signal,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+training:non_finite_numeric:quote_signal,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+training:invalid_coordinate:pickup_lat,"Latitude must be within [-90, 90].",0,Set impossible coordinates to missing; they are imputed from the training median.
+training:invalid_coordinate:delivery_lat,"Latitude must be within [-90, 90].",0,Set impossible coordinates to missing; they are imputed from the training median.
+training:invalid_coordinate:pickup_lon,"Longitude must be within [-180, 180].",0,Set impossible coordinates to missing; they are imputed from the training median.
+training:invalid_coordinate:delivery_lon,"Longitude must be within [-180, 180].",0,Set impossible coordinates to missing; they are imputed from the training median.
+training:impossible_value:distance,Distance must be greater than zero.,0,Set impossible values to missing; impute using the training median.
+training:impossible_value:weight,Weight must be greater than zero.,292,Set impossible values to missing; impute using the training median.
+validation:invalid_numeric:pickup_lat,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:pickup_lat,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:pickup_lon,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:pickup_lon,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:delivery_lat,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:delivery_lat,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:delivery_lon,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:delivery_lon,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:distance,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:distance,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:weight,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:weight,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:market_index,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:market_index,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_numeric:quote_signal,Counted non-null values that failed numeric conversion.,0,Converted invalid feature values to missing for train-fitted imputation.
+validation:non_finite_numeric:quote_signal,Counted positive and negative infinity after numeric conversion.,0,Converted non-finite feature values to missing for train-fitted imputation.
+validation:invalid_coordinate:pickup_lat,"Latitude must be within [-90, 90].",0,Set impossible coordinates to missing; they are imputed from the training median.
+validation:invalid_coordinate:delivery_lat,"Latitude must be within [-90, 90].",0,Set impossible coordinates to missing; they are imputed from the training median.
+validation:invalid_coordinate:pickup_lon,"Longitude must be within [-180, 180].",0,Set impossible coordinates to missing; they are imputed from the training median.
+validation:invalid_coordinate:delivery_lon,"Longitude must be within [-180, 180].",0,Set impossible coordinates to missing; they are imputed from the training median.
+validation:impossible_value:distance,Distance must be greater than zero.,0,Set impossible values to missing; impute using the training median.
+validation:impossible_value:weight,Weight must be greater than zero.,145,Set impossible values to missing; impute using the training median.
+training:invalid_target,"Checked posted_rate for failed conversion, missing/non-finite values, and non-positive rates.",0,Target labels are not imputed or clipped; pipeline stops if a label is invalid.
+training:target_iqr_outliers,"Flagged posted_rate outside training-only 1.5×IQR fences [-1867.24, 6449.54].",260,Retained valid target labels; high freight rates are not assumed corrupt without domain evidence.
+training:missing_or_invalid:pickup_lat,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 35.29479; validation uses training-fitted value.
+training:missing_or_invalid:pickup_lon,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median -88.08915; validation uses training-fitted value.
+training:missing_or_invalid:delivery_lat,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 35.29479; validation uses training-fitted value.
+training:missing_or_invalid:delivery_lon,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median -87.52871; validation uses training-fitted value.
+training:missing_or_invalid:distance,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 953.3; validation uses training-fitted value.
+training:missing_or_invalid:weight,Counted missing values after numeric parsing and physical-range checks.,592,Filled with training median 31493.5; validation uses training-fitted value.
+training:missing_or_invalid:market_index,Counted missing values after numeric parsing and physical-range checks.,374,Filled with training median 1.0558; validation uses training-fitted value.
+training:missing_or_invalid:quote_signal,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 2.05575; validation uses training-fitted value.
+training:missing_category:pickup,Counted missing values after category normalization.,0,Filled with training mode 'oklahoma city'.
+training:missing_category:delivery,Counted missing values after category normalization.,0,Filled with training mode 'lexington'.
+training:missing_category:equipment,Counted missing values after category normalization.,0,Filled with training mode 'dry van'.
+validation:missing_or_invalid:pickup_lat,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 35.29479; validation uses training-fitted value.
+validation:missing_or_invalid:pickup_lon,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median -88.08915; validation uses training-fitted value.
+validation:missing_or_invalid:delivery_lat,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 35.29479; validation uses training-fitted value.
+validation:missing_or_invalid:delivery_lon,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median -87.52871; validation uses training-fitted value.
+validation:missing_or_invalid:distance,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 953.3; validation uses training-fitted value.
+validation:missing_or_invalid:weight,Counted missing values after numeric parsing and physical-range checks.,310,Filled with training median 31493.5; validation uses training-fitted value.
+validation:missing_or_invalid:market_index,Counted missing values after numeric parsing and physical-range checks.,249,Filled with training median 1.0558; validation uses training-fitted value.
+validation:missing_or_invalid:quote_signal,Counted missing values after numeric parsing and physical-range checks.,0,Filled with training median 2.05575; validation uses training-fitted value.
+validation:missing_category:pickup,Counted missing values after category normalization.,0,Filled with training mode 'oklahoma city'.
+validation:missing_category:delivery,Counted missing values after category normalization.,0,Filled with training mode 'lexington'.
+validation:missing_category:equipment,Counted missing values after category normalization.,0,Filled with training mode 'dry van'.
+training:iqr_outliers:distance,"Applied training-only 1.5×IQR fences [-1092.29, 3288.21].",32,Clipped feature values to the training-derived fences.
+training:iqr_outliers:weight,"Applied training-only 1.5×IQR fences [9210.5, 53774.5].",148,Clipped feature values to the training-derived fences.
+validation:iqr_outliers:distance,"Applied training-only 1.5×IQR fences [-1092.29, 3288.21].",4,Clipped feature values to the training-derived fences.
+validation:iqr_outliers:weight,"Applied training-only 1.5×IQR fences [9210.5, 53774.5].",33,Clipped feature values to the training-derived fences.
+validation:unseen_categories:pickup,Compared normalized validation values with normalized training categories.,8,"Preserved unseen values for model-time unknown-category handling: ['allentown', 'charlotte', 'chicago', 'jackson', 'knoxville', 'laredo', 'norfolk', 'san diego']"
+validation:unseen_categories:delivery,Compared normalized validation values with normalized training categories.,8,"Preserved unseen values for model-time unknown-category handling: ['allentown', 'charlotte', 'chicago', 'jackson', 'knoxville', 'laredo', 'norfolk', 'san diego']"
+validation:unseen_categories:equipment,Compared normalized validation values with normalized training categories.,0,Preserved unseen values for model-time unknown-category handling: []

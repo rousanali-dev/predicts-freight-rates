@@ -1,5 +1,7 @@
 # Freight Rate Prediction Challenge
 
+Project application url: https://predicts-freight-rates.streamlit.app/
+
 See `freight-rate-ml-assessment-1-.pdf` for the assessment instructions.
 
 ## Setup and full run

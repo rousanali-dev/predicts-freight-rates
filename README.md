@@ -55,6 +55,20 @@ in the template's ID order. `src.make_chart` completes the December scenario
 file and invokes the provided `score.py` without modifying it. Do not pass the
 blank raw December template directly to the scorer.
 
+## Streamlit UI
+
+Launch the freight-rate estimator from the project root after installing the
+requirements:
+
+```bash
+cd ui
+streamlit run app.py
+```
+
+Running from `ui/` loads the UI theme in `ui/.streamlit/config.toml`. The app
+supports single-load estimates and batch CSV predictions; download the CSV
+template from the Batch CSV tab for the required input columns.
+
 The optional `notebooks/01_eda.ipynb` can be opened in Jupyter or VS Code after
 installing the pinned dependencies and selecting the project environment's
 Python kernel. It is not required by, or invoked from, the production pipeline.
